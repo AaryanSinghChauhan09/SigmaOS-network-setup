@@ -6,6 +6,7 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
+pub mod lan_transfer;
 pub mod setup;
 
 /// Errors raised by this component.
