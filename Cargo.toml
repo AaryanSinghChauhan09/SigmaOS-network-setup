@@ -1,18 +1,18 @@
 [package]
-name = "network_setup"
+name = "sigmaos-network-setup"
 version = "0.1.0"
 edition = "2021"
 rust-version = "1.75"
 authors = ["SigmaOS Contributors"]
-description = "SigmaOS component: network-setup"
-repository = "https://github.com/AaryanSinghChauhan09/network-setup"
+description = "Network bring-up orchestrator: ordered iproute2 step plans for link/addr/gateway/MTU/DNS with rollback"
+repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-network-setup"
 license = "GPL-3.0-or-later"
 keywords = ["sigmaos", "os", "systems"]
 categories = ["os"]
 publish = false
 
 [lib]
-name = "network_setup_lib"
+name = "sigmaos_network_setup_lib"
 path = "src/lib.rs"
 crate-type = ["rlib"]
 

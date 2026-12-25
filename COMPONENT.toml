@@ -1,17 +1,17 @@
 [component]
-name = "network-setup"
+name = "SigmaOS-network-setup"
 tier = 2
-stability = "scaffold"
+stability = "beta"
 language = "rust"
 license = "GPL-3.0-or-later"
-description = "SigmaOS network-setup component"
+description = "Network bring-up orchestrator: ordered iproute2 step plans for link/addr/gateway/MTU/DNS with rollback"
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["network-bringup-planner", "network-rollback", "iproute2-renderer"]
 depends_on = []
 
 [maturity]
-status = "Scaffold"
-test_evidence = "Compiles and passes AAA unit tests"
-next_milestone = "Hardware and runtime integration"
+status = "Beta"
+test_evidence = "17 tests green; CLI e2e verified (plan→file→rollback roundtrip)"
+next_milestone = "netlink backend, Wi-Fi steps, bond/VLAN, networkd renderer"

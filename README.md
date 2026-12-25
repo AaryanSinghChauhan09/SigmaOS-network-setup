@@ -1,29 +1,47 @@
-# network-setup
+# SigmaOS-network-setup
 
-SigmaOS network-setup component
+Network bring-up orchestrator — produces ordered iproute2 command plans
+for interface configuration with rollback support.
 
 - **Category:** System Services
 - **Engine:** network-setup
 - **Tier:** 2
 - **Language:** Rust
-- **Provides:** component
+- **Provides:** bring-up planner, rollback planner, plan renderer/parser
 
-Part of the [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS)
-multi-repository component ecosystem.
+## What it does
+
+- **`IfaceConfig`** — interface name, DHCP or static CIDRs, gateways,
+  MTU, DNS servers; `validate()` rejects bad ifaces/CIDRs/gateways/
+  MTU (68–9216)/DNS and DHCP+static conflicts.
+- **`plan()`** — ordered `Step`s: `LinkUp` → `AddrAdd`/`DhcpStart` →
+  `MtuSet` → `GwAdd` → `DnsSet` → `Verify`.
+- **`rollback()`** — inverts executed steps: `AddrDel`, `GwDel`,
+  `MtuReset` (1500), `DhcpStop`, `LinkDown`.
+- **`Step::render()`** — real iproute2/resolv.conf command strings;
+  **`parse_rendered`/`parse_plan_text`** — round-trip parser so saved
+  plan files can be rolled back (`nameserver` lines coalesced).
+- CLI `plan <iface> [--dhcp|--addr|--gw|--mtu|--dns]`, `rollback
+  <plan-file> [--steps N]`, `demo`.
+
+## Honest limits
+
+Plan/render layer only — **no netlink/ioctl execution**; callers run
+the rendered commands. No NetworkManager/D-Bus integration, no Wi-Fi
+association, no bond/VLAN awareness (those belong to
+`SigmaOS-network-manager`/`network-interface`).
 
 ## Build & Test
 
 ```sh
 cargo build
 cargo test
+cargo clippy --all-targets --all-features -- -D warnings
+cargo fmt --all -- --check
 ```
 
-## Contract
-
-This component declares its interface in `COMPONENT.toml`:
-
-- `provides` — capabilities other components may depend on
-- `depends_on` — component names this component requires
+Part of the [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS)
+multi-repository component ecosystem.
 
 ## License
 

@@ -1,6 +1,6 @@
 //! Integration tests for network-setup.
 
-use network_setup_lib::{Component, ComponentLifecycle};
+use sigmaos_network_setup_lib::{Component, ComponentLifecycle};
 
 #[test]
 fn component_initialises_and_runs() {
