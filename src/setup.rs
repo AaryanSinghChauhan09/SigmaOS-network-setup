@@ -362,6 +362,34 @@ pub fn parse_plan_text(text: &str) -> Vec<Step> {
 }
 
 #[cfg(test)]
+mod roundtrip_tests {
+    use super::*;
+
+    #[test]
+    fn render_parse_roundtrip() {
+        let cfg = IfaceConfig::new("eth0")
+            .addr("10.0.0.5/8")
+            .gateway("10.0.0.1")
+            .mtu(1400)
+            .dns("1.1.1.1")
+            .dns("8.8.8.8");
+        let steps = plan(&cfg).unwrap();
+        let text: String = steps.iter().map(|s| s.render() + "\n").collect();
+        let parsed = parse_plan_text(&text);
+        // LinkUp, AddrAdd, MtuSet, GwAdd, DnsSet(coalesced), (Verify skipped)
+        assert_eq!(parsed.len(), 5);
+        assert_eq!(parsed[0], Step::LinkUp("eth0".into()));
+        assert!(matches!(parsed[1], Step::AddrAdd { .. }));
+        assert!(matches!(parsed[2], Step::MtuSet { mtu: 1400, .. }));
+        assert!(matches!(parsed[3], Step::GwAdd { .. }));
+        match &parsed[4] {
+            Step::DnsSet(d) => assert_eq!(d, &vec!["1.1.1.1".to_string(), "8.8.8.8".to_string()]),
+            other => panic!("expected DnsSet, got {other:?}"),
+        }
+    }
+}
+
+#[cfg(test)]
 mod tests {
     use super::*;
 
@@ -451,33 +479,5 @@ mod tests {
         );
         let dns = Step::DnsSet(vec!["1.1.1.1".into(), "8.8.8.8".into()]).render();
         assert!(dns.contains("nameserver 1.1.1.1") && dns.contains("nameserver 8.8.8.8"));
-    }
-}
-
-#[cfg(test)]
-mod roundtrip_tests {
-    use super::*;
-
-    #[test]
-    fn render_parse_roundtrip() {
-        let cfg = IfaceConfig::new("eth0")
-            .addr("10.0.0.5/8")
-            .gateway("10.0.0.1")
-            .mtu(1400)
-            .dns("1.1.1.1")
-            .dns("8.8.8.8");
-        let steps = plan(&cfg).unwrap();
-        let text: String = steps.iter().map(|s| s.render() + "\n").collect();
-        let parsed = parse_plan_text(&text);
-        // LinkUp, AddrAdd, MtuSet, GwAdd, DnsSet(coalesced), (Verify skipped)
-        assert_eq!(parsed.len(), 5);
-        assert_eq!(parsed[0], Step::LinkUp("eth0".into()));
-        assert!(matches!(parsed[1], Step::AddrAdd { .. }));
-        assert!(matches!(parsed[2], Step::MtuSet { mtu: 1400, .. }));
-        assert!(matches!(parsed[3], Step::GwAdd { .. }));
-        match &parsed[4] {
-            Step::DnsSet(d) => assert_eq!(d, &vec!["1.1.1.1".to_string(), "8.8.8.8".to_string()]),
-            other => panic!("expected DnsSet, got {other:?}"),
-        }
     }
 }
