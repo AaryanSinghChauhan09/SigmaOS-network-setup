@@ -23,3 +23,16 @@ Single mechanism-only module over the fleet `ComponentLifecycle` scaffold; pure 
 ## 4. Honest limits & scope split
 
 Orchestration/planning layer — distinct from published `SigmaOS-network-config` (CIDR model), `network-manager` (declarative config), `network-interface` (live ip(8) ops). This owns step sequencing + rollback.
+
+<!-- sigmaos-whats-next:begin -->
+
+## What's next
+
+- **Declared maturity:** `Beta`
+- **Next milestone:** netlink backend, Wi-Fi steps, bond/VLAN, networkd renderer
+- **Test evidence:** 17 tests green; CLI e2e verified (plan→file→rollback roundtrip)
+- Declared next milestone: netlink backend, Wi-Fi steps, bond/VLAN, networkd renderer
+- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
+
+<!-- sigmaos-whats-next:end -->
