@@ -1,3 +1,5 @@
+#![forbid(unsafe_code)]
+
 //! network-setup — interface bring-up plan CLI.
 //!
 //! Commands:
