@@ -61,7 +61,7 @@ trap 'rm -rf "$STAGE"' EXIT
 mkdir -p "${STAGE}/DEBIAN" \
          "${STAGE}/usr/bin" \
          "${STAGE}/usr/share/doc/sigmaos-network-setup"
-install -m 755 "target/${TARGET_SUBDIR}${PROFILE}/sigmaos_network_setup" \
+install -m 755 "target/${TARGET_SUBDIR}${PROFILE}/sigmaos-network-setup" \
         "${STAGE}/usr/bin/sigmaos-network-setup"
 install -m 644 debian/copyright \
         "${STAGE}/usr/share/doc/sigmaos-network-setup/copyright"
