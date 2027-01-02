@@ -1,6 +1,7 @@
 ## SigmaOS-network-setup
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-network-setup — Development Plan
 - [NETWORK-SETUP_Wiki](NETWORK-SETUP_Wiki.md) — SigmaOS-network-setup Component Wiki
 - [Regression-matrix](Regression-matrix.md) — SigmaOS-network-setup — Regression Matrix
 - [SIGMAOS-NETWORK-SETUP_Wiki](SIGMAOS-NETWORK-SETUP_Wiki.md) — SigmaOS-SigmaOS-network-setup Component Wiki
